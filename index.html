@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأمن السيبراني | مشروع ريان سعيد القرني</title>
+<meta name="description" content="مشروع مدرسي عن الأمن السيبراني للصف الأول الثانوي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#14213a; --soft:#4b5870; --paper:#fff; --mist:#eef2f7; --line:#d5dde8;
+  --mark:#ffd84d; --alarm:#c23320; --safe:#0f7553; --blue:#1d4bc4;
+  --head:"Alexandria","Segoe UI",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.9 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.45;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--blue)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+section{padding:80px 0}
+.lead{color:var(--soft);margin-top:14px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:26px;min-height:58px}
+nav strong{font-family:var(--head);margin-inline-end:auto;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;font-size:.97rem;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{border-color:var(--mark)}
+
+.hero{background:var(--mark);padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;line-height:1.35}
+.hero p{margin-top:18px;font-size:1.12rem}
+.student{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:30px 0 0;padding-top:20px;border-top:2px solid var(--ink)}
+.student dt{font-weight:500}
+.student dd{margin:0;font-weight:700}
+
+.sms{background:#fff;border-radius:22px;padding:24px;box-shadow:0 18px 40px rgba(90,66,0,.22)}
+.sms-from{font-weight:700;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.bubble{background:var(--mist);border-radius:18px 4px 18px 18px;padding:16px 18px;line-height:2.15}
+.clue{border:0;background:none;padding:0 2px;display:inline;font-weight:500;text-align:start}
+.clue:hover{background:#fff3c0}
+.clue.found{background:var(--alarm);color:#fff;border-radius:5px;padding:2px 7px}
+.score{font-weight:700;margin-top:16px}
+.why{min-height:5.8em;margin-top:4px;color:var(--soft);font-size:1rem!important}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.triad{margin:0}
+.triad div{padding:16px 0;border-bottom:1px solid var(--line)}
+.triad div:first-child{padding-top:0}
+.triad dt{font:700 1.15rem/1.6 var(--head);color:var(--blue)}
+.triad dd{margin:0}
+
+.threats{background:var(--mist)}
+.tabs{display:grid;grid-template-columns:260px 1fr;gap:32px;margin-top:36px}
+.tablist{display:flex;flex-direction:column;gap:4px}
+.tablist button{border:0;background:none;text-align:start;padding:11px 16px;border-radius:10px;font-weight:500}
+.tablist button:hover{background:#dfe6f0}
+.tablist button[aria-selected=true]{background:var(--ink);color:#fff}
+.panel{background:#fff;border-radius:16px;padding:32px}
+.panel h3{font-size:1.4rem}
+.panel h4{margin:20px 0 2px;font-size:1rem}
+.panel h4.safe{color:var(--safe)} .panel h4.bad{color:var(--alarm)}
+
+.lab{background:var(--ink);color:#fff}
+.lab .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lab .lead{color:#c5cfdf}
+.lab label{display:block;font-weight:700;margin-bottom:8px}
+.lab input{width:100%;padding:14px 16px;border-radius:12px;border:2px solid #52617d;background:#0c1629;color:#fff;font-size:1.2rem;direction:ltr;text-align:left}
+.meter{height:12px;border-radius:6px;background:#2d3b56;margin:18px 0 14px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:right;background:#ff8370;transition:transform .25s,background .25s}
+.verdict{font:700 1.3rem/1.6 var(--head)}
+.lab ul{margin:12px 0 0;padding:0;list-style:none;color:#c5cfdf}
+.lab li::before{content:"○";margin-inline-end:10px}
+.lab li.ok{color:#fff} .lab li.ok::before{content:"●";color:#62d9ae}
+
+.steps{margin:36px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 48px}
+.steps label{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.steps input{width:22px;height:22px;flex:none;margin-top:6px;accent-color:var(--safe)}
+.steps b{display:block}
+.steps span span{color:var(--soft)}
+.done{margin-top:24px;font-weight:700;color:var(--safe)}
+
+.saudi{background:var(--mist)}
+.facts{margin:32px 0 0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:22px 0;border-top:1px solid #c6d0de}
+.facts dt{font:800 1.5rem/1.4 var(--head);color:var(--blue)}
+.facts dd{margin:0}
+.facts b{display:block}
+
+.quiz-box{margin-top:32px;border:2px solid var(--ink);border-radius:18px;padding:32px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button,.next{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 18px;text-align:start}
+.opts button:hover:enabled{border-color:var(--ink)}
+.opts button:disabled{cursor:default}
+.opts .right{background:var(--safe);border-color:var(--safe);color:#fff}
+.opts .wrong{background:var(--alarm);border-color:var(--alarm);color:#fff}
+.explain{margin-top:18px}
+.next{background:var(--ink);border-color:var(--ink);color:#fff;margin-top:18px;font-weight:700}
+.count{color:var(--soft);margin-bottom:6px}
+
+.end{background:var(--mark)}
+.end p{margin-top:14px;font-size:1.12rem}
+.refs{margin:30px 0 0;padding:0;list-style:none}
+.refs a{color:var(--ink);font-weight:500}
+footer{background:var(--ink);color:#fff;padding:24px 0}
+
+@media(max-width:820px){
+  section{padding:56px 0}
+  .hero{padding:40px 0 48px}
+  .hero .wrap,.intro,.lab .wrap,.tabs,.steps{grid-template-columns:1fr}
+  .hero .wrap,.intro,.lab .wrap{gap:36px}
+  .tablist{flex-direction:row;flex-wrap:wrap}
+  .tablist button{background:#dfe6f0;padding:8px 14px}
+  .panel,.quiz-box{padding:22px}
+  .facts div{grid-template-columns:1fr;gap:4px}
+  nav .wrap{overflow-x:auto;gap:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="أقسام المشروع"><div class="wrap">
+  <strong>الأمن السيبراني</strong>
+  <a href="#intro">المقدمة</a><a href="#threats">التهديدات</a><a href="#lab">كلمة المرور</a><a href="#protect">الحماية</a><a href="#saudi">في المملكة</a><a href="#quiz">اختبر نفسك</a>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>رسالة واحدة قد تكفي لسرقة حسابك</h1>
+    <p>الأمن السيبراني يبدأ من الانتباه. في هذه الرسالة الاحتيالية أربع علامات خطر، اضغط على الكلمات التي تشك فيها.</p>
+    <dl class="student">
+      <dt>إعداد الطالب</dt><dd>ريان سعيد القرني</dd>
+      <dt>المرحلة</dt><dd>الأول الثانوي</dd>
+      <dt>الصف</dt><dd><bdi>A7</bdi></dd>
+    </dl>
+  </div>
+  <div class="sms">
+    <div class="sms-from">رسالة من رقم مجهول</div>
+    <div class="bubble">
+      <button class="clue" data-why="التحية العامة: الجهة الحقيقية تعرف اسمك غالبًا، والمحتال يرسل النص نفسه لآلاف الأشخاص.">عزيزي العميل</button>،
+      شحنتك متوقفة في المستودع.
+      <button class="clue" data-why="الاستعجال: المحتال يضغط عليك بالوقت حتى تتصرف قبل أن تفكر.">سيتم إلغاؤها خلال ساعتين</button>.
+      ادخل على الرابط
+      <button class="clue" data-why="الرابط الغريب: العنوان لا يطابق موقع أي شركة شحن رسمية. اكتب عنوان الموقع بنفسك ولا تضغط على الرابط."><bdi dir="ltr">delivery-fix.example</bdi></button>
+      <button class="clue" data-why="طلب بيانات سرية: لا توجد جهة موثوقة تطلب رقم البطاقة أو رمز التحقق برسالة.">وأدخل رقم بطاقتك ورمز التحقق</button>.
+    </div>
+    <p class="score" id="score">اكتشفت 0 من 4</p>
+    <p class="why" id="why" aria-live="polite">اضغط على أي جزء مشبوه ليظهر لك السبب.</p>
+  </div>
+</div></header>
+
+<section id="intro"><div class="wrap intro">
+  <div>
+    <h2>ما هو الأمن السيبراني؟</h2>
+    <p class="lead">هو حماية الأجهزة والشبكات والبرامج والبيانات من الاختراق أو التخريب أو السرقة.</p>
+    <p class="lead">نستخدم الإنترنت اليوم في الدراسة والتواصل والشراء والخدمات الحكومية، ولذلك صارت حماية معلوماتنا الرقمية مهمة مثل حماية بيوتنا. وكل مستخدم له دور فيها، فكثير من الهجمات تنجح بسبب خطأ بشري بسيط.</p>
+  </div>
+  <dl class="triad">
+    <div><dt>السرية</dt><dd>ألا يطّلع على المعلومة إلا من يحق له ذلك، مثل درجاتك ورسائلك الخاصة.</dd></div>
+    <div><dt>السلامة</dt><dd>أن تبقى المعلومة صحيحة ولا يعدّلها أحد دون إذن.</dd></div>
+    <div><dt>التوافر</dt><dd>أن تصل إلى المعلومة أو الخدمة عندما تحتاجها دون انقطاع.</dd></div>
+  </dl>
+</div></section>
+
+<section id="threats" class="threats"><div class="wrap">
+  <h2>أشهر التهديدات</h2>
+  <p class="lead">اختر تهديدًا لتعرف كيف يعمل وكيف تتجنبه.</p>
+  <div class="tabs">
+    <div class="tablist" role="tablist" aria-label="التهديدات" id="tablist"></div>
+    <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+  </div>
+</div></section>
+
+<section id="lab" class="lab"><div class="wrap">
+  <div>
+    <h2>كم تصمد كلمة مرورك؟</h2>
+    <p class="lead">اكتب كلمة مرور تجريبية وشاهد الوقت التقريبي لتخمينها إذا كان المهاجم يجرب عشرة مليارات احتمال في الثانية.</p>
+    <p class="lead">لا تكتب كلمة مرورك الحقيقية هنا ولا في أي موقع يطلب فحصها. الفحص يتم داخل جهازك ولا يُرسل شيء.</p>
+  </div>
+  <div>
+    <label for="pw">كلمة مرور تجريبية</label>
+    <input id="pw" type="text" autocomplete="off" spellcheck="false" maxlength="64">
+    <div class="meter"><i id="bar"></i></div>
+    <div class="verdict" id="verdict" aria-live="polite">ابدأ الكتابة</div>
+    <ul>
+      <li data-rule="len">12 خانة أو أكثر</li>
+      <li data-rule="case">حروف كبيرة وصغيرة</li>
+      <li data-rule="num">أرقام</li>
+      <li data-rule="sym">رموز مثل <bdi>! @ #</bdi></li>
+      <li data-rule="pat">لا تحتوي على نمط شائع مثل <bdi>123</bdi></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="protect"><div class="wrap">
+  <h2>كيف أحمي نفسي؟</h2>
+  <p class="lead">علّم على الخطوات التي تطبقها الآن.</p>
+  <ul class="steps" id="steps">
+    <li><label><input type="checkbox"><span><b>كلمة مرور مختلفة لكل حساب</b><span>حتى لا يؤدي اختراق حساب واحد إلى ضياع البقية.</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>تفعيل التحقق بخطوتين</b><span>يمنع الدخول حتى لو عُرفت كلمة المرور.</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>تحديث الجهاز والتطبيقات</b><span>التحديثات تغلق الثغرات التي يستغلها المهاجمون.</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>نسخة احتياطية من الملفات المهمة</b><span>تنقذك إذا تعطل الجهاز أو أصابه فيروس فدية.</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>التحميل من المتاجر الرسمية فقط</b><span>البرامج المقرصنة قد تحمل برمجيات خبيثة.</span></span></label></li>
+    <li><label><input type="checkbox"><span><b>عدم مشاركة رمز التحقق</b><span>لا تعطه لأي شخص مهما كانت الجهة التي يدّعيها.</span></span></label></li>
+  </ul>
+  <p class="done" id="done" aria-live="polite">تطبق 0 من 6 خطوات</p>
+</div></section>
+
+<section id="saudi" class="saudi"><div class="wrap">
+  <h2>الأمن السيبراني في المملكة</h2>
+  <dl class="facts">
+    <div><dt>2007</dt><dd><b>نظام مكافحة الجرائم المعلوماتية</b>يجرّم أفعالًا مثل الدخول غير المشروع والابتزاز والتشهير عبر التقنية، وتصل العقوبة في بعضها إلى السجن والغرامة المالية.</dd></div>
+    <div><dt>2017</dt><dd><b>تأسيس الهيئة الوطنية للأمن السيبراني</b>وهي الجهة المختصة بالأمن السيبراني في المملكة والمرجع الوطني في شؤونه.</dd></div>
+    <div><dt>الإبلاغ</dt><dd><b>تطبيق «كلنا أمن»</b>إذا تعرضت لابتزاز أو احتيال فلا تدفع ولا تحذف الأدلة، وأخبر والديك وأبلغ الجهات الأمنية.</dd></div>
+  </dl>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2>اختبر نفسك</h2>
+  <div class="quiz-box" id="quizBox"></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>الخاتمة</h2>
+  <p>تعلمت من هذا المشروع أن الحماية الرقمية عادات يومية بسيطة: أفكر قبل أن أضغط، وأستخدم كلمات مرور قوية، ولا أشارك بياناتي السرية مع أحد.</p>
+  <ul class="refs">
+    <li><b>مراجع للاستزادة</b></li>
+    <li><a href="https://nca.gov.sa">الهيئة الوطنية للأمن السيبراني</a></li>
+    <li><a href="https://laws.boe.gov.sa">هيئة الخبراء بمجلس الوزراء: الأنظمة السعودية</a></li>
+    <li><a href="https://www.cisa.gov/secure-our-world">وكالة الأمن السيبراني الأمريكية: دليل الحماية للأفراد</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">ريان سعيد القرني، الأول الثانوي، الصف <bdi>A7</bdi></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* الرسالة الاحتيالية */
+const clues = [...document.querySelectorAll('.clue')];
+clues.forEach(c => c.onclick = () => {
+  c.classList.add('found');
+  const n = clues.filter(x => x.classList.contains('found')).length;
+  $('score').textContent = n === 4 ? 'أحسنت، اكتشفت العلامات الأربع' : `اكتشفت ${n} من 4`;
+  $('why').textContent = c.dataset.why;
+});
+
+/* التهديدات */
+const threats = [
+  ['التصيد الإلكتروني', 'رسائل أو مواقع مزيفة تقلّد جهة موثوقة لتسرق بياناتك.', 'رسالة تدّعي أنها من البنك وتطلب تحديث بياناتك من رابط.', 'لا تفتح الرابط، وادخل إلى الموقع أو التطبيق الرسمي بنفسك.'],
+  ['البرمجيات الخبيثة', 'برامج تدخل جهازك دون علمك لتتجسس عليك أو تتلف ملفاتك، ومنها الفيروسات وأحصنة طروادة.', 'لعبة مقرصنة تحمل معها برنامجًا يسجل ما تكتبه.', 'حمّل من المصادر الرسمية وأبقِ برنامج الحماية محدثًا.'],
+  ['فيروس الفدية', 'برنامج يشفّر ملفاتك ثم يطلب المال مقابل إعادتها.', 'هجوم WannaCry في مايو 2017 الذي أصاب أجهزة في أكثر من 150 دولة.', 'احتفظ بنسخة احتياطية منفصلة عن الجهاز وثبّت التحديثات.'],
+  ['الهندسة الاجتماعية', 'خداع الإنسان نفسه بدل اختراق الجهاز، باستغلال الثقة أو الخوف.', 'شخص يتصل ويدّعي أنه من الدعم الفني ويطلب رمز التحقق.', 'أنهِ المكالمة وتواصل مع الجهة من رقمها الرسمي.'],
+  ['شبكات الواي فاي العامة', 'قد ينشئ المهاجم شبكة مزيفة باسم مألوف ليراقب ما ترسله.', 'شبكة مفتوحة في مقهى تحمل اسمًا قريبًا من اسمه.', 'استخدم بيانات جوالك عند الدخول إلى البنك أو الحسابات المهمة.']
+];
+function show(i, focus){
+  [...$('tablist').children].forEach((b, k) => {
+    b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1;
+    if (k === i && focus) b.focus();
+  });
+  const [t, d, e, s] = threats[i];
+  $('panel').setAttribute('aria-labelledby', 'tab' + i);
+  $('panel').innerHTML = `<h3>${t}</h3><p>${d}</p><h4 class="bad">مثال</h4><p>${e}</p><h4 class="safe">كيف تتجنبه</h4><p>${s}</p>`;
+}
+threats.forEach((t, i) => {
+  const b = document.createElement('button');
+  b.id = 'tab' + i; b.textContent = t[0];
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel');
+  b.onclick = () => show(i);
+  b.onkeydown = e => {
+    const step = {ArrowDown:1, ArrowLeft:1, ArrowUp:-1, ArrowRight:-1}[e.key];
+    if (step) { e.preventDefault(); show((i + step + threats.length) % threats.length, true); }
+  };
+  $('tablist').append(b);
+});
+show(0);
+
+/* كلمة المرور */
+function duration(s){
+  if (s < 1) return 'أقل من ثانية';
+  if (s < 60) return 'أقل من دقيقة';
+  if (s < 3600) return 'أقل من ساعة';
+  if (s < 86400) return 'أقل من يوم';
+  if (s < 2592000) return 'أقل من شهر';
+  if (s < 31536000) return 'أقل من سنة';
+  const y = s / 31536000;
+  return y < 100 ? 'عشرات السنين أو أقل' : y < 1e6 ? 'مئات السنين أو أكثر' : 'ملايين السنين';
+}
+$('pw').oninput = e => {
+  const p = e.target.value;
+  const common = /123|abc|qwe|password|admin|111|000|(.)\1\1/i.test(p);
+  const r = {
+    len: p.length >= 12, case: /[a-z]/.test(p) && /[A-Z]/.test(p),
+    num: /\d/.test(p), sym: /[^\p{L}\d\s]/u.test(p), pat: p.length > 0 && !common
+  };
+  document.querySelectorAll('[data-rule]').forEach(li => li.classList.toggle('ok', r[li.dataset.rule]));
+  if (!p) { $('verdict').textContent = 'ابدأ الكتابة'; $('bar').style.transform = 'scaleX(0)'; return; }
+  let pool = 0;
+  if (/[a-z]/.test(p)) pool += 26;
+  if (/[A-Z]/.test(p)) pool += 26;
+  if (r.num) pool += 10;
+  if (r.sym || /\s/.test(p)) pool += 33;
+  if (/[\u0600-\u06ff]/.test(p)) pool += 36;
+  let bits = p.length * Math.log2(pool || 26);
+  if (common) bits = Math.min(bits * .5, 45);
+  const level = bits < 50 ? 0 : bits < 72 ? 1 : 2;
+  $('verdict').textContent = `${['ضعيفة', 'متوسطة', 'قوية'][level]}: ${duration(2 ** (bits - 1) / 1e10)}`;
+  $('bar').style.transform = `scaleX(${Math.min(bits / 90, 1)})`;
+  $('bar').style.background = ['#ff8370', '#ffd84d', '#62d9ae'][level];
+};
+
+/* خطوات الحماية */
+$('steps').onchange = () => {
+  const n = document.querySelectorAll('#steps input:checked').length;
+  $('done').textContent = n === 6 ? 'ممتاز، تطبق كل الخطوات' : `تطبق ${n} من 6 خطوات`;
+};
+
+/* الاختبار: الرقم هو ترتيب الإجابة الصحيحة */
+const quiz = [
+  ['وصلتك رسالة تطلب رمز التحقق من «موظف البنك». ماذا تفعل؟', ['أرسل الرمز بسرعة', 'أتجاهلها وأتواصل مع البنك من رقمه الرسمي', 'أطلب منه اسمه ثم أرسل الرمز'], 1, 'رمز التحقق سري، ولا يطلبه منك موظف حقيقي.'],
+  ['أي كلمة مرور هي الأقوى؟', ['rayan123', 'P@ss1', 'Qamar-7Bahr!Nakhla'], 2, 'الطول مع التنوع أصعب على التخمين من كلمة قصيرة فيها رموز.'],
+  ['ما فائدة التحقق بخطوتين؟', ['يمنع الدخول حتى لو عُرفت كلمة المرور', 'يسرّع الإنترنت', 'يحذف الفيروسات'], 0, 'يحتاج المهاجم إلى الخطوة الثانية التي لا تصل إلا إليك.'],
+  ['ما أفضل حماية لملفاتك من فيروس الفدية؟', ['إطفاء الشاشة', 'تغيير الخلفية', 'نسخة احتياطية منفصلة عن الجهاز'], 2, 'النسخة المنفصلة تعيد ملفاتك دون دفع أي مبلغ.'],
+  ['بقاء المعلومة صحيحة دون تعديل غير مصرح به يسمى:', ['السرية', 'السلامة', 'التوافر'], 1, 'السلامة تعني أن البيانات لم تتغير دون إذن.']
+];
+let q = 0, right = 0;
+function ask(){
+  const [text, opts, ans, why] = quiz[q];
+  $('quizBox').innerHTML = `<p class="count">السؤال ${q + 1} من ${quiz.length}</p><h3>${text}</h3><div class="opts"></div><div aria-live="polite"></div>`;
+  const box = $('quizBox').querySelector('.opts'), out = $('quizBox').lastElementChild;
+  opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<bdi>${o}</bdi>`;
+    b.onclick = () => {
+      [...box.children].forEach(x => x.disabled = true);
+      box.children[ans].classList.add('right');
+      if (i === ans) right++; else b.classList.add('wrong');
+      out.innerHTML = `<p class="explain"><b>${i === ans ? 'إجابة صحيحة.' : 'إجابة خاطئة.'}</b> ${why}</p>`;
+      button(out, q + 1 < quiz.length ? 'السؤال التالي' : 'عرض النتيجة', () => { q++; q < quiz.length ? ask() : result(); });
+    };
+    box.append(b);
+  });
+}
+function button(parent, label, fn){
+  const b = document.createElement('button');
+  b.className = 'next'; b.textContent = label; b.onclick = fn;
+  parent.append(b); b.focus({preventScroll:true});
+}
+function result(){
+  $('quizBox').innerHTML = `<h3>نتيجتك ${right} من ${quiz.length}</h3><p>${right === quiz.length ? 'ممتاز، أجبت عن كل الأسئلة.' : right >= 3 ? 'جيد، راجع الأسئلة التي أخطأت فيها.' : 'راجع أقسام المشروع ثم حاول مرة أخرى.'}</p>`;
+  button($('quizBox'), 'إعادة الاختبار', () => { q = right = 0; ask(); });
+}
+ask();
+</script>
+</body>
+</html>
